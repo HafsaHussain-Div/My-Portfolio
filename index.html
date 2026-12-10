@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="coding.png" type="image/png">
+<title>Hafsa Hussain – Frontend Developer</title>
+<!-- <meta name="claude:search" content="Personal portfolio of Hafsa Hussain, a fresher frontend developer from Karachi open to remote roles. Shows projects (Coffee-WebPage, Profile-Card), skills in HTML, CSS, Tailwind and GitHub, and a short work process. Friendly, colourful one-page developer portfolio."> -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f4ff; --surface:#ffffff; --ink:#1d1a4d; --muted:#5b5a85; --line:#d9ddf5;
+  --pink:#ff6b8f; --yellow:#ffd25e; --mint:#7fe0c3; --violet:#6c5ce7;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#141233;--surface:#1f1c4a;--ink:#f0eeff;--muted:#a9a6d6;--line:#34306b}
+}
+:root[data-theme="dark"]{--bg:#141233;--surface:#1f1c4a;--ink:#f0eeff;--muted:#a9a6d6;--line:#34306b}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0}
+h2{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:10px 0 36px;max-width:52ch}
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font:800 22px var(--display);text-decoration:none}
+.logo span{color:var(--pink)}
+.navlinks{display:flex;gap:22px;font-weight:500}
+.navlinks a{text-decoration:none;color:var(--muted)}
+.navlinks a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:56px 0 80px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.chip{display:inline-flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px;font-weight:500}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mint)}
+.hero h1{font-size:clamp(46px,9vw,96px);font-weight:800;letter-spacing:-.035em;margin:22px 0 10px}
+.hero h1 .wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out 1 .4s}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
+.role{font:500 clamp(22px,3.4vw,30px) var(--display);color:var(--violet);margin:0 0 14px}
+.lead{max-width:44ch;color:var(--muted);font-size:19px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:13px 24px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.alt{background:transparent}
+.btn:hover{transform:translateY(-2px)}
+.badge{position:relative;aspect-ratio:1;max-width:340px;justify-self:center;width:100%}
+.badge .blob{position:absolute;inset:0;background:var(--yellow);border-radius:42% 58% 55% 45%/50% 42% 58% 50%}
+.badge .code{position:absolute;inset:14% 8% 14% 8%;background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:18px;font:500 14px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);transform:rotate(-4deg)}
+.code b{color:var(--pink)}.code i{color:var(--violet);font-style:normal}
+.code .bar{display:flex;gap:6px;margin-bottom:12px}.code .bar span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:2px solid var(--ink);background:var(--pink);color:#1d1a4d}
+.track{display:flex;gap:42px;width:max-content;padding:14px 0;font:800 22px var(--display);animation:slide 28s linear infinite}
+.track span::after{content:"✦";margin-left:42px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.card:not(.soon):hover,.card:not(.soon):focus-within{transform:translateY(-6px);box-shadow:0 14px 28px rgba(0,0,0,.12);border-color:var(--line)}
+.shot>*{transition:transform .35s ease}
+.card:hover .shot>*{transform:scale(1.1) rotate(-3deg)}
+.links a{transition:color .2s ease}
+.links a:hover{color:var(--pink)}
+.shot{height:200px;display:grid;place-items:center;position:relative}
+.shot.coffee{background:linear-gradient(135deg,#c98b5a,#6f4326)}
+.shot.profile{background:linear-gradient(135deg,#a89bff,#ff9fc0)}
+.cup{width:96px;height:80px;background:#fff3e4;border-radius:8px 8px 44px 44px;position:relative}
+.cup::before{content:"";position:absolute;right:-26px;top:14px;width:30px;height:34px;border:8px solid #fff3e4;border-left:0;border-radius:0 24px 24px 0}
+.cup::after{content:"";position:absolute;left:12px;right:12px;top:10px;height:12px;background:#6f4326;border-radius:50%}
+.pc{width:150px;background:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:0 10px 24px rgba(29,26,77,.25)}
+.pc .av{width:54px;height:54px;border-radius:50%;background:var(--yellow);margin:0 auto 10px}
+.pc .l{height:8px;border-radius:4px;background:#d9ddf5;margin:6px auto}
+.pc .l.s{width:60%}
+.body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:24px;font-weight:800}
+.body p{margin:0;color:var(--muted);font-size:16px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tags span{font-size:14px;font-weight:500;background:var(--bg);border-radius:99px;padding:3px 12px}
+.links{display:flex;gap:18px;font-weight:700}
+.card.soon{border:2px dashed var(--line);background:transparent;align-items:center;justify-content:center;text-align:center;padding:36px;min-height:300px}
+.card.soon h3{font-size:24px;margin:10px 0 6px}
+.card.soon p{color:var(--muted);margin:0}
+
+.shot.sahulat{background:linear-gradient(135deg,#2bb3a3,#1d6f8a)}
+.shot.shoe{background:linear-gradient(135deg,#ffb36b,#ff6b8f)}
+.shot.alexsa{background:linear-gradient(135deg,#2a2563,#6c5ce7)}
+.shot.music{background:linear-gradient(135deg,#8e7bff,#2a2563)}
+.em{width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;font-size:54px}
+.hi{font:800 30px/1.1 var(--display);color:#fff;text-align:center;padding:0 24px}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
+.tool .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 15px var(--display);color:#1d1a4d;margin-bottom:14px}
+.tool h3{font-size:21px;font-weight:800;margin-bottom:4px}
+.tool p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;counter-reset:s}
+.step{position:relative;padding:28px 24px;border-radius:26px;background:var(--surface);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:22px;width:38px;height:38px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font:800 18px var(--display)}
+.step h3{font-size:23px;font-weight:800;margin:6px 0 8px}
+.step p{margin:0;color:var(--muted)}
+
+/* footer */
+.cta{background:var(--ink);color:var(--bg);border-radius:36px;padding:56px 32px;text-align:center}
+.cta h2{max-width:16ch;margin:0 auto 12px}
+.cta p{margin:0 auto 26px;max-width:42ch;opacity:.8}
+.cta .btn{background:var(--yellow);color:#1d1a4d;border-color:var(--yellow)}
+footer{padding:28px 0 36px;text-align:center;color:var(--muted);font-size:15px}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:24px}
+  .badge{max-width:260px;order:-1}
+  .navlinks{gap:14px;font-size:15px}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .track{animation:none}.hero h1 .wave{animation:none}html{scroll-behavior:auto}.card,.shot>*{transition:none}.card:not(.soon):hover,.card:hover .shot>*{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#top">Hafsa<span>.</span></a>
+    <div class="navlinks"><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <span class="chip"><span class="dot"></span>Open to remote roles</span>
+      <h1>Hi, I’m Hafsa <span class="wave">👋</span></h1>
+      <p class="role">Frontend Developer</p>
+      <p class="lead">I turn designs into clean, responsive web pages that feel good to use. Based in Karachi, building for the world.</p>
+      <div class="btns">
+        <a class="btn main" href="#work">See my projects</a>
+        <a class="btn alt" href="https://github.com/HafsaHussain-Div" target="_blank" rel="noopener">GitHub profile</a>
+      </div>
+    </div>
+    <div class="badge" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="code">
+        <div class="bar"><span></span><span></span><span></span></div>
+        <div>&lt;<b>hafsa</b> <i>role</i>="frontend"&gt;</div>
+        <div>&nbsp;&nbsp;html + css</div>
+        <div>&nbsp;&nbsp;tailwind</div>
+        <div>&nbsp;&nbsp;lots of coffee</div>
+        <div>&lt;/<b>hafsa</b>&gt;</div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>HTML</span><span>CSS</span><span>Tailwind</span><span>GitHub</span><span>Responsive design</span><span>Clean code</span>
+    <span>HTML</span><span>CSS</span><span>Tailwind</span><span>GitHub</span><span>Responsive design</span><span>Clean code</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="work">
+    <h2>Recent projects</h2>
+    <p class="sub">Six builds that show how I structure, style and ship a page.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="shot coffee" aria-hidden="true"><div class="cup"></div></div>
+        <div class="body">
+          <h3>Coffee Web Page</h3>
+          <p>A warm, responsive landing page for a coffee brand, built from scratch with clean layout and styling.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span></div>
+          <div class="links">
+            <a href="https://hafsahussain-div.github.io/Coffee-WebPage/" target="_blank" rel="noopener">Live demo</a>
+            <a href="https://github.com/HafsaHussain-Div/Coffee-WebPage" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="shot profile" aria-hidden="true"><div class="pc"><div class="av"></div><div class="l"></div><div class="l s"></div></div></div>
+        <div class="body">
+          <h3>Profile Card</h3>
+          <p>A tidy profile card component that practises spacing, typography and small details.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span></div>
+          <div class="links">
+            <a href="https://hafsahussain-div.github.io/Profile-Card/" target="_blank" rel="noopener">Live demo</a>
+            <a href="https://github.com/HafsaHussain-Div/Profile-Card" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="shot sahulat" aria-hidden="true"><div class="em">🏠</div></div>
+        <div class="body">
+          <h3>Sahulat Home Services</h3>
+          <p>A hackathon website for booking trusted home professionals, with services, reviews and a clear call to action.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>Hackathon 2026</span></div>
+          <div class="links">
+            <a href="https://hafsahussain-div.github.io/FamHackathon-2026-/" target="_blank" rel="noopener">Live demo</a>
+            <a href="https://github.com/HafsaHussain-Div/FamHackathon-2026-" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="shot shoe" aria-hidden="true"><div class="em">👟</div></div>
+        <div class="body">
+          <h3>The Shoe</h3>
+          <p>A sneaker store landing page with a bold hero, a collection gallery and a contact section.</p>
+          <div class="tags"><span>HTML</span><span>Tailwind</span></div>
+          <div class="links">
+            <a href="https://hafsahussain-div.github.io/The-Shoe/" target="_blank" rel="noopener">Live demo</a>
+            <a href="https://github.com/HafsaHussain-Div/The-Shoe" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="shot alexsa" aria-hidden="true"><div class="hi">Hi, I’m Alexsa Rivera.</div></div>
+        <div class="body">
+          <h3>Portfolio: Alexsa</h3>
+          <p>A portfolio hero section for a developer and UX designer, with resume and contact buttons.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span></div>
+          <div class="links">
+            <a href="https://hafsahussain-div.github.io/Portfolio-Alexsa/" target="_blank" rel="noopener">Live demo</a>
+            <a href="https://github.com/HafsaHussain-Div/Portfolio-Alexsa" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="shot music" aria-hidden="true"><div class="em">🎵</div></div>
+        <div class="body">
+          <h3>Music Player</h3>
+          <p>A music player built with HTML and CSS, showing the current track, cover art and an animated audio wave.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span></div>
+          <div class="links">
+            <a href="https://hafsahussain-div.github.io/Music-Player/" target="_blank" rel="noopener">Live demo</a>
+            <a href="https://github.com/HafsaHussain-Div/Music-Player" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card soon">
+        <div>
+          <div style="font-size:38px" aria-hidden="true">🚧</div>
+          <h3>Next project</h3>
+          <p>In the works. Follow along on GitHub.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Tools &amp; capabilities</h2>
+    <p class="sub">What I use to build and ship my work.</p>
+    <div class="tools">
+      <div class="tool"><div class="ic" style="background:var(--pink)">&lt;/&gt;</div><h3>HTML</h3><p>Semantic, accessible structure.</p></div>
+      <div class="tool"><div class="ic" style="background:var(--yellow)">{ }</div><h3>CSS</h3><p>Flexbox, grid and responsive layouts.</p></div>
+      <div class="tool"><div class="ic" style="background:var(--mint)">tw</div><h3>Tailwind</h3><p>Fast, consistent utility-first styling.</p></div>
+      <div class="tool"><div class="ic" style="background:#b9aeff">Git</div><h3>GitHub</h3><p>Version control and project hosting.</p></div>
+    </div>
+  </section>
+
+  <section id="process">
+    <h2>How I work</h2>
+    <p class="sub">A simple path from design to a finished page.</p>
+    <div class="steps">
+      <div class="step"><h3>Understand the design</h3><p>Look closely at layout, spacing and the goal of the page before writing code.</p></div>
+      <div class="step"><h3>Build it responsive</h3><p>Start with clean HTML, then style it to work on phones, tablets and desktops.</p></div>
+      <div class="step"><h3>Test and refine</h3><p>Check the details, fix what feels off and push the final version to GitHub.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="cta">
+      <h2>Let’s build something good.</h2>
+      <p>I’m looking for remote frontend opportunities. See my code or say hello on GitHub.</p>
+      <a class="btn" href="https://github.com/HafsaHussain-Div" target="_blank" rel="noopener">Visit my GitHub</a>
+    </div>
+  </section>
+
+  <footer>Made with curiosity and coffee ☕ · Hafsa Hussain</footer>
+</div>
+</body>
+</html>
+</body>
+</html>
